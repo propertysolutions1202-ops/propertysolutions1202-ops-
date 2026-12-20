@@ -1241,8 +1241,8 @@ footer.site{background:var(--navy);color:#C7D6DE;padding:44px 0 30px}
 <script>
 // Tickers
 (function(){
-  var _now=new Date(); var _xmas=new Date(_now.getFullYear(),11,25); if(_now>_xmas) _xmas=new Date(_now.getFullYear()+1,11,25); var _days=Math.ceil((_xmas-new Date(_now.getFullYear(),_now.getMonth(),_now.getDate()))/86400000); document.querySelectorAll('.xmas-days').forEach(function(e){e.textContent=_days+(_days===1?' day':' days')}); document.querySelectorAll('.xmas-days-num').forEach(function(e){e.textContent=_days});
-  var items = "🎄 "+_days+(_days===1?" DAY":" DAYS")+" TO CHRISTMAS ✦ COMPANY'S COMING — IS YOUR HOUSE READY? ✦ OPEN 24/7 EVEN CHRISTMAS ✦ SAGINAW • THE THUMB • CENTRAL MICHIGAN ✦ UPFRONT PRICING ✦ 4.8★ ON GOOGLE — 28 REVIEWS ✦ ";
+  var _now=new Date(); var _xmas=new Date(_now.getFullYear(),11,25); if(_now>_xmas) _xmas=new Date(_now.getFullYear()+1,11,25); var _days=Math.ceil((_xmas-new Date(_now.getFullYear(),_now.getMonth(),_now.getDate()))/86400000); document.querySelectorAll('.xmas-days').forEach(function(e){e.textContent=_days+(_days===1?' day':' days')}); document.querySelectorAll('.xmas-days-num').forEach(function(e){e.textContent=_days}); if(_days===0){var b=document.querySelector('.flash-banner'); if(b) b.innerHTML=b.innerHTML.replace(/<span class="xmas-days">[^<]*<\/span> to Christmas/,'Merry Christmas'); var st=document.querySelector('.flyer-stamp'); if(st) st.innerHTML='Merry<br>Christmas';}
+  var items = _days===0 ? "🎄 MERRY CHRISTMAS" : "🎄 "+_days+(_days===1?" DAY":" DAYS")+" TO CHRISTMAS ✦ COMPANY'S COMING — IS YOUR HOUSE READY? ✦ OPEN 24/7 EVEN CHRISTMAS ✦ SAGINAW • THE THUMB • CENTRAL MICHIGAN ✦ UPFRONT PRICING ✦ 4.8★ ON GOOGLE — 28 REVIEWS ✦ ";
   var html = ""; for(var i=0;i<4;i++) html += "<span>"+items.replace(/✦/g,'<i>✦</i>')+"</span>";
   document.getElementById('tickerTrack').innerHTML = html + html;
   var band = "DRYWALL ✦ DECKS ✦ LVP FLOORING ✦ CARPENTRY ✦ PAINTING ✦ TILE ✦ ELECTRICAL ✦ PLUMBING ✦ RENTAL TURNOVERS ✦ ";
