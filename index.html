@@ -761,7 +761,7 @@ footer.site{background:var(--navy);color:#C7D6DE;padding:44px 0 30px}
 @media(max-width:560px){.follow-card .social-btn{margin-left:0}}
 .progress{position:fixed;top:0;left:0;height:4px;background:var(--orange);z-index:100;width:0}
 
-/* WEEKLY FLYER — Christmas week, eye-catching poster */
+/* WEEKLY FLYER — Christmas / New Year fresh start, eye-catching poster */
 .weekly-flyer{background:linear-gradient(135deg,#0B3D2E 0%,#14532D 55%,#7F1D1D 130%);color:#FFF7E0;padding:56px 0 48px;border-top:6px solid #D4A017;border-bottom:6px solid #D4A017;position:relative;overflow:hidden}
 .weekly-flyer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(212,160,23,.35),transparent 34%),radial-gradient(circle at 88% 12%,rgba(220,38,38,.35),transparent 36%),radial-gradient(circle at 80% 92%,rgba(255,247,224,.18),transparent 40%);pointer-events:none}
 .flyer-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
@@ -835,18 +835,18 @@ footer.site{background:var(--navy);color:#C7D6DE;padding:44px 0 30px}
   </div>
 
 
-  <!-- WEEKLY FLYER — Christmas week -->
-  <section class="weekly-flyer" aria-label="This week's flyer: get your home ready for Christmas">
+  <!-- WEEKLY FLYER — Christmas / New Year fresh start -->
+  <section class="weekly-flyer" aria-label="This week's flyer: Merry Christmas and a fresh start for the New Year">
     <div class="wrap flyer-grid">
       <div>
-        <span class="flyer-kicker">🎄 This week&rsquo;s flyer</span>
-        <h2>Company&rsquo;s coming.<br><span>Is your house ready?</span></h2>
-        <p class="flyer-lead">Christmas is almost here. Knock out the repairs everybody will see — and the ones that could ruin the day — before family walks through the door. One call, one crew, done right.</p>
+        <span class="flyer-kicker">✨ This week&rsquo;s flyer</span>
+        <h2>Merry Christmas, Saginaw.<br><span>Here&rsquo;s to a fresh start.</span></h2>
+        <p class="flyer-lead">Merry Christmas from Property Repair &amp; Solution — and thank you for trusting a local crew with your home this year. Heading into the New Year, knock out the little repairs that have been hanging over the house and start 2027 with rooms that work the way they should. One call, one crew, done right.</p>
         <ul class="flyer-checks">
           <li>Drywall patches &amp; paint touch-ups</li>
           <li>Leaky faucets &amp; running toilets</li>
           <li>Doors that stick or won&rsquo;t shut</li>
-          <li>Christmas light hanging</li>
+          <li>Flooring repairs &amp; LVP</li>
           <li>Ceiling fans &amp; light fixtures</li>
           <li>Furniture &amp; vanity assembly</li>
         </ul>
@@ -855,10 +855,10 @@ footer.site{background:var(--navy);color:#C7D6DE;padding:44px 0 30px}
           <a class="btn btn-yellow" href="sms:+19892957179" style="font-size:16px;padding:15px 24px">💬 Text Photos (989) 295-7179</a>
           <a class="btn btn-yellow" href="#quote" style="font-size:16px;padding:15px 24px">Get a Free Quote</a>
         </div>
-        <p class="flyer-emergency">🚨 No heat? Frozen pipe? We&rsquo;re open 24/7 — even Christmas. Call <a href="tel:+19892957179">(989) 295-7179</a> now.</p>
+        <p class="flyer-emergency">🚨 No heat? Frozen pipe? We&rsquo;re open 24/7 — even on holidays. Call <a href="tel:+19892957179">(989) 295-7179</a> now.</p>
       </div>
       <div class="flyer-photos">
-        <div class="flyer-stamp"><span class="xmas-days-num">1</span> <span class="xmas-days-word">day</span><br>to Christmas</div>
+        <div class="flyer-stamp">Open<br>24/7</div>
         <img src="assets/asset-17bd65ce9d67.jpg" alt="Kitchen after a full refresh with new recessed ceiling lights, fresh drywall, paint and new flooring in Saginaw, MI" width="600" height="450" loading="lazy" />
         <img src="assets/asset-e156e7842cbc.jpg" alt="Bathroom after remodel in Saginaw, MI" width="600" height="800" loading="lazy" />
       </div>
@@ -1242,8 +1242,9 @@ footer.site{background:var(--navy);color:#C7D6DE;padding:44px 0 30px}
 <script>
 // Tickers
 (function(){
-  var _now=new Date(); var _today=new Date(_now.getFullYear(),_now.getMonth(),_now.getDate()); var _xmas=new Date(_now.getFullYear(),11,25); if(_today>_xmas) _xmas=new Date(_now.getFullYear()+1,11,25); var _days=Math.round((_xmas-_today)/86400000); document.querySelectorAll('.xmas-days').forEach(function(e){e.textContent=_days+(_days===1?' day':' days')}); document.querySelectorAll('.xmas-days-num').forEach(function(e){e.textContent=_days}); document.querySelectorAll('.xmas-days-word').forEach(function(e){e.textContent=_days===1?'day':'days'}); if(_days===0){var b=document.querySelector('.flash-banner'); if(b) b.innerHTML=b.innerHTML.replace(/<span class="xmas-days">[^<]*<\/span> to Christmas/,'Merry Christmas'); var st=document.querySelector('.flyer-stamp'); if(st) st.innerHTML='Merry<br>Christmas';}
-  var items = _days===0 ? "🎄 MERRY CHRISTMAS" : "🎄 "+_days+(_days===1?" DAY":" DAYS")+" TO CHRISTMAS ✦ COMPANY'S COMING — IS YOUR HOUSE READY? ✦ OPEN 24/7 EVEN CHRISTMAS ✦ SAGINAW • THE THUMB • CENTRAL MICHIGAN ✦ UPFRONT PRICING ✦ 4.8★ ON GOOGLE — 28 REVIEWS ✦ ";
+  var _now=new Date(); var _m=_now.getMonth(); var _d=_now.getDate();
+  var _greet=(_m===11&&_d===25)?"🎄 MERRY CHRISTMAS ✦ ":(((_m===11&&_d>25)||(_m===0&&_d===1))?"✨ HAPPY NEW YEAR, SAGINAW ✦ ":"");
+  var items = _greet+"OPEN 24/7 EVEN ON HOLIDAYS ✦ SAGINAW • THE THUMB • CENTRAL MICHIGAN ✦ UPFRONT PRICING ✦ 4.8★ ON GOOGLE — 28 REVIEWS ✦ ";
   var html = ""; for(var i=0;i<4;i++) html += "<span>"+items.replace(/✦/g,'<i>✦</i>')+"</span>";
   document.getElementById('tickerTrack').innerHTML = html + html;
   var band = "DRYWALL ✦ DECKS ✦ LVP FLOORING ✦ CARPENTRY ✦ PAINTING ✦ TILE ✦ ELECTRICAL ✦ PLUMBING ✦ RENTAL TURNOVERS ✦ ";
